@@ -1,4 +1,4 @@
-# Lousa IA
+# Chalkmap
 
 Lousa interativa estilo quadro-negro desenhado a giz para apresentar mapas mentais e aulas passo a passo, com camada de desenho livre por cima.
 

@@ -5,8 +5,8 @@ const isGitHubPages = process.env.GITHUB_ACTIONS === "true";
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   output: "export",
-  basePath: isGitHubPages ? "/lousa-ia" : "",
-  assetPrefix: isGitHubPages ? "/lousa-ia/" : undefined,
+  basePath: isGitHubPages ? "/chalkmap" : "",
+  assetPrefix: isGitHubPages ? "/chalkmap/" : undefined,
   images: {
     unoptimized: true,
   },

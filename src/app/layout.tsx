@@ -23,7 +23,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lousa IA",
+  title: "Chalkmap",
   description:
     "Mapa mental desenhado a giz: o ecossistema de ferramentas de IA, revelado passo a passo.",
 };

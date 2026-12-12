@@ -1,4 +1,4 @@
-# Project Status — Lousa IA
+# Project Status — Chalkmap
 
 - **Goal:** Build an original chalkboard lesson app, inspired by the interaction pattern of `lousa-ia-production.up.railway.app` ("Aula de IA", third-party) but with its own name, lessons and visuals (Option 1: Next.js + React Flow + Rough.js + `perfect-freehand`, 3 themes, SVG noise backdrop, step-by-step reveal, freehand drawing layer, file-based lessons).
 - **Completed:**
