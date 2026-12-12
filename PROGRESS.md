@@ -1,6 +1,6 @@
 # Project Status — Lousa IA
 
-- **Goal:** Replicate `lousa-ia-production.up.railway.app` (Option 1: Next.js + React Flow + Rough.js + `perfect-freehand`, 3 themes, SVG noise backdrop, step-by-step reveal, freehand drawing layer, file-based lessons).
+- **Goal:** Build an original chalkboard lesson app, inspired by the interaction pattern of `lousa-ia-production.up.railway.app` ("Aula de IA", third-party) but with its own name, lessons and visuals (Option 1: Next.js + React Flow + Rough.js + `perfect-freehand`, 3 themes, SVG noise backdrop, step-by-step reveal, freehand drawing layer, file-based lessons).
 - **Completed:**
   - Next.js 15 App Router scaffold and shared TypeScript contracts (`src/types/lesson.ts`, `src/app/layout.tsx`, `src/app/globals.css`).
   - Built 4 disjoint modules in parallel via `/alethe` `parallel-worktrees` (Claude Sonnet ×2 + Claude Haiku ×2, 46s wall time):
@@ -16,6 +16,7 @@
   - `orchestration-gate .` passes 4/4 (`node:typecheck`, `node:lint`, `security:gitleaks`, `security:osv-scanner`, 0 warnings).
   - Live app verified at `http://localhost:3133` in Orca's embedded browser.
   - Cross-model `/alethe` `review-gate` (Claude Sonnet, `read-only`) completed: 0 Critical findings.
+- **Feature map (2026-12-12):** `docs/feature-map.md` lists entry points, observable behavior, code and checks for each feature; update a row whenever its behavior changes.
 - **Next Steps:**
   - Optional v2: Add SSE live remote control (`/api/live` + `/remote` + QR code on key `C`).
   - Optional polish: Convert freehand drawings to React Flow world coordinates (`screenToFlowPosition`) so annotations pan/zoom with the board.
