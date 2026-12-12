@@ -23,7 +23,8 @@ export interface LessonNodeData extends Record<string, unknown> {
   step: number;
   width?: number;
   height?: number;
-  fillStyle?: "hachure" | "solid" | "zigzag" | "cross-hatch";
+  /** "none" draws only the outline (useful for nested groups). */
+  fillStyle?: "hachure" | "solid" | "zigzag" | "cross-hatch" | "none";
   roughness?: number;
 }
 

@@ -2,17 +2,12 @@
 
 import { memo, useMemo, type CSSProperties } from "react";
 import { Handle, Position, type Node, type NodeProps } from "@xyflow/react";
-import type { LessonNodeData, NodeVariant } from "@/types/lesson";
+import type { LessonNodeData } from "@/types/lesson";
+import { DEFAULT_SIZE } from "@/lib/edge-handles";
 import { roughGenerator, seedFromId } from "./seed";
 
 export type RoughFlowNode = Node<LessonNodeData, "roughNode">;
 
-const DEFAULT_SIZE: Record<NodeVariant, { w: number; h: number }> = {
-  card: { w: 200, h: 80 },
-  group: { w: 420, h: 280 },
-  thesis: { w: 260, h: 100 },
-  pill: { w: 120, h: 36 },
-};
 
 const PAD = 6;
 
@@ -76,8 +71,8 @@ function buildPaths(
           roughness: roughness * 0.8,
           stroke: color,
           strokeWidth: 1.4,
-          fill: color,
-          fillStyle: data.fillStyle ?? "hachure",
+          fill: data.fillStyle === "none" ? undefined : color,
+          fillStyle: data.fillStyle === "none" ? undefined : (data.fillStyle ?? "hachure"),
           hachureGap: 14,
           fillWeight: 0.6,
         }),
@@ -233,12 +228,25 @@ function RoughNodeImpl({ id, data, width, height }: NodeProps<RoughFlowNode>) {
             fontWeight: variant === "thesis" ? 700 : 400,
             lineHeight: 1.1,
             pointerEvents: isGroup ? "auto" : undefined,
+            textShadow: variant === "thesis" ? "0 0 4px var(--board), 0 0 8px var(--board)" : undefined,
           }}
         >
           {data.label}
         </div>
         {data.subtitle && !isPill && (
-          <div style={{ fontFamily: "var(--font-hand)", color: "var(--text-dim)", fontSize: 14, lineHeight: 1.2 }}>
+          <div
+            style={{
+              fontFamily: "var(--font-hand)",
+              color: variant === "thesis" ? "var(--card-title)" : "var(--text-dim)",
+              fontSize: variant === "thesis" ? 15 : 14,
+              lineHeight: 1.2,
+              // Cross-hatched fills sit behind thesis text; an outline in the board colour keeps it legible.
+              textShadow:
+                variant === "thesis"
+                  ? "0 0 3px var(--board), 0 0 3px var(--board), 0 0 6px var(--board)"
+                  : undefined,
+            }}
+          >
             {data.subtitle}
           </div>
         )}

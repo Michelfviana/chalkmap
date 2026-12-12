@@ -44,7 +44,7 @@ const nodes: LessonNode[] = [
     height: 110,
     fillStyle: "cross-hatch",
   }),
-  node("resposta", 600, 160, {
+  node("resposta", 315, 340, {
     label: "Resposta",
     subtitle: "Texto final",
     category: "chatbot",

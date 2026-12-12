@@ -19,6 +19,7 @@ import type {
   ThemeId,
 } from "@/types/lesson";
 import { DEFAULT_LESSON, LESSONS, getLessonBySlug } from "@/lessons";
+import { withFacingHandles } from "@/lib/edge-handles";
 import { edgeTypes, nodeTypes } from "@/components/rough";
 import { DrawLayer, DrawToolbar } from "@/components/draw";
 import { AulasMenu, NoiseBg, StepControls } from "@/components/chrome";
@@ -64,10 +65,13 @@ function BoardCanvas({
 
   const visibleEdges = useMemo<Edge<LessonEdgeData>[]>(
     () =>
-      lesson.edges
+    {
+      const byId = new Map(lesson.nodes.map((n) => [n.id, n]));
+      return lesson.edges
         .filter((e) => e.data.step <= activeStepNumber)
-        .map((e) => ({ ...e })),
-    [lesson.edges, activeStepNumber]
+        .map((e) => withFacingHandles(e, byId));
+    },
+    [lesson.nodes, lesson.edges, activeStepNumber]
   );
 
   useEffect(() => {

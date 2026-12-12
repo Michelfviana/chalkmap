@@ -93,7 +93,7 @@ const nodes: LessonNode[] = [
   }),
 
   // Passo 4 — assistentes de código (ramo com ferramentas)
-  node("assistentes-codigo", 900, 320, {
+  node("assistentes-codigo", 900, 480, {
     label: "Assistentes de Código",
     subtitle: "Trabalham no repositório",
     category: "group-code",
@@ -203,14 +203,14 @@ const edges: LessonEdge[] = [
   edge("e-google-gemini", "google", "gemini-app", 3, "vira chat"),
 
   // Passo 4
-  edge("e-anthropic-assist", "anthropic", "assistentes-codigo", 4, "alimenta"),
+  { ...edge("e-anthropic-assist", "anthropic", "assistentes-codigo", 4, "alimenta"), sourceHandle: "bottom" },
   edge("e-assist-claude-code", "assistentes-codigo", "claude-code", 4),
   edge("e-assist-codex", "assistentes-codigo", "codex-cli", 4),
   edge("e-assist-cursor", "assistentes-codigo", "cursor", 4),
   edge("e-assist-gemini-cli", "assistentes-codigo", "gemini-cli", 4),
 
   // Passo 5
-  edge("e-brain-ollama", "brain", "ollama", 5, "offline", true),
+  { ...edge("e-brain-ollama", "brain", "ollama", 5, "offline", true), sourceHandle: "bottom" },
   edge("e-ollama-open", "ollama", "open-weights", 5, "pesos abertos", true),
 
   // Passo 6

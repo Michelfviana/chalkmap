@@ -17,6 +17,7 @@
   - Live app verified at `http://localhost:3133` in Orca's embedded browser.
   - Cross-model `/alethe` `review-gate` (Claude Sonnet, `read-only`) completed: 0 Critical findings.
 - **Feature map (2026-12-12):** `docs/feature-map.md` lists entry points, observable behavior, code and checks for each feature; update a row whenever its behavior changes.
+- **Teaching lessons (2026-12-12):** Added three lessons that teach AI step by step (O que é IA, as nested fields; Como funciona um LLM, from tokens to next-token choice, training and limits; Como usar bem um LLM, context, prompt parts, iteration, sources, checking and privacy). Arrows now pick facing sides (`src/lib/edge-handles.ts`), which removed arrows crossing boxes in the existing lessons; thesis text got an outline for legibility. Verified by screenshots of every lesson in Playwright, typecheck, lint, build and `orchestration-gate`.
 - **Next Steps:**
   - Optional v2: Add SSE live remote control (`/api/live` + `/remote` + QR code on key `C`).
   - Optional polish: Convert freehand drawings to React Flow world coordinates (`screenToFlowPosition`) so annotations pan/zoom with the board.
