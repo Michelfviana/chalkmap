@@ -108,18 +108,424 @@ body {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  overscroll-behavior: none;
   background: var(--board);
   color: var(--text);
   font-family: var(--font-hand);
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .board {
   position: relative;
   width: 100vw;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   background: var(--board);
+  touch-action: none;
+}
+
+/* --- Chrome: AulasMenu --- */
+
+.aulas-menu {
+  position: fixed;
+  top: calc(16px + env(safe-area-inset-top, 0px));
+  left: calc(16px + env(safe-area-inset-left, 0px));
+  z-index: 50;
+  user-select: none;
+  max-width: calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+}
+
+.aulas-menu-trigger {
+  font-family: var(--font-hand);
+  color: var(--text);
+  background: rgb(var(--panel-rgb) / 0.86);
+  border: 1px solid var(--chalk-soft);
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-height: 40px;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 18px;
+  max-width: 100%;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.aulas-menu-title {
+  font-size: 14px;
+  color: var(--text-dim);
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.aulas-menu-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: min(300px, calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  max-height: min(70dvh, calc(100dvh - 104px - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)));
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--chalk-soft);
+  background: rgb(var(--panel-rgb) / 0.96);
+  color: var(--text);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.aulas-menu-item {
+  font-family: var(--font-hand);
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--chalk-faint);
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-height: 44px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  display: block;
+}
+
+.aulas-menu-theme-btn {
+  font-family: var(--font-hand);
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--chalk-faint);
+  border-radius: 8px;
+  padding: 6px 10px;
+  min-height: 40px;
+  cursor: pointer;
+  flex: 1;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* --- Chrome: StepControls --- */
+
+.step-controls {
+  position: fixed;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  min-width: 320px;
+  max-width: min(720px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--chalk-soft);
+  background: rgb(var(--panel-rgb) / 0.88);
+  color: var(--text);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font-family: var(--font-hand);
+  user-select: none;
+}
+
+.step-controls-header {
+  text-align: center;
+  min-height: 20px;
+  width: 100%;
+}
+
+.step-controls-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.step-controls-label {
+  font-size: 18px;
+  color: var(--chalk);
+  line-height: 1.2;
+}
+
+.step-controls-note {
+  font-size: 14px;
+  color: var(--text-dim);
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+.step-controls-note-toggle {
+  display: none;
+  font-family: var(--font-tech);
+  font-size: 11px;
+  color: var(--text-dim);
+  background: transparent;
+  border: 1px solid var(--chalk-faint);
+  border-radius: 999px;
+  padding: 1px 7px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.step-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.step-controls-btn {
+  font-family: var(--font-hand);
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--chalk-faint);
+  border-radius: 8px;
+  padding: 4px 12px;
+  min-height: 36px;
+  cursor: pointer;
+  font-size: 16px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.step-controls-pills {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  overflow-x: auto;
+  scrollbar-width: none;
+  max-width: 100%;
+  padding: 2px 0;
+}
+
+.step-controls-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.step-controls-pill {
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: var(--font-tech);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.step-controls-counter {
+  display: none;
+  font-family: var(--font-tech);
+  font-size: 12px;
+  color: var(--text-dim);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* --- DrawToolbar --- */
+
+.draw-toolbar-desktop {
+  position: fixed;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 35;
+  user-select: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 12px;
+  background: rgb(var(--panel-rgb) / 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--chalk-faint);
+}
+
+.draw-toolbar-mobile {
+  display: none;
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  right: calc(12px + env(safe-area-inset-right, 0px));
+  z-index: 45;
+  user-select: none;
+}
+
+.draw-toolbar-mobile-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.draw-toolbar-mobile-trigger {
+  min-width: 44px;
+  height: 44px;
+  padding: 0 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 10px;
+  border: 1px solid var(--chalk-soft);
+  background: rgb(var(--panel-rgb) / 0.88);
+  color: var(--chalk);
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  font-family: var(--font-hand);
+  font-size: 15px;
+}
+
+.draw-toolbar-mobile-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  width: min(296px, calc(100vw - 24px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px solid var(--chalk-soft);
+  background: rgb(var(--panel-rgb) / 0.96);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.draw-toolbar-mobile-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.draw-toolbar-mobile-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--chalk-faint);
+}
+
+/* --- Mobile & Short-Viewport Breakpoints --- */
+
+@media (max-width: 767px), (max-height: 540px) {
+  .aulas-menu {
+    top: calc(12px + env(safe-area-inset-top, 0px));
+    left: calc(12px + env(safe-area-inset-left, 0px));
+    max-width: calc(100vw - 128px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px));
+  }
+
+  .aulas-menu-trigger {
+    min-height: 44px;
+    padding: 6px 10px;
+    font-size: 16px;
+    gap: 6px;
+  }
+
+  .aulas-menu-title {
+    max-width: 115px;
+    font-size: 13px;
+  }
+
+  .draw-toolbar-desktop {
+    display: none;
+  }
+
+  .draw-toolbar-mobile {
+    display: block;
+  }
+
+  .step-controls {
+    left: calc(12px + env(safe-area-inset-left, 0px));
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    transform: none;
+    min-width: 0;
+    max-width: none;
+    padding: 8px 10px;
+    gap: 6px;
+    border-radius: 12px;
+  }
+
+  .step-controls-label {
+    font-size: 16px;
+  }
+
+  .step-controls-note {
+    font-size: 13px;
+  }
+
+  .step-controls-note--clamped {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .step-controls-note-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .step-controls-row {
+    justify-content: space-between;
+    gap: 6px;
+  }
+
+  .step-controls-btn {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 4px 10px;
+    font-size: 16px;
+  }
+
+  .step-controls-pills {
+    flex: 1;
+    justify-content: flex-start;
+    gap: 5px;
+    padding: 2px;
+  }
+
+  .step-controls-pill {
+    min-width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .aulas-menu-title {
+    display: none;
+  }
+
+  .step-controls-pills {
+    display: none;
+  }
+
+  .step-controls-counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    font-size: 13px;
+  }
+}
+
+@media (max-height: 480px) {
+  .step-controls-note--clamped {
+    display: none;
+  }
 }
 
 .react-flow {

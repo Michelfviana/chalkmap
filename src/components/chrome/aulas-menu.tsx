@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
 import type { Lesson, ThemeId } from "@/types/lesson";
 
 export interface AulasMenuProps {
@@ -17,33 +16,6 @@ const THEMES: { id: ThemeId; label: string }[] = [
   { id: "estudio", label: "Estúdio" },
   { id: "readme", label: "Readme" },
 ];
-
-const panelStyle: CSSProperties = {
-  position: "absolute",
-  top: "calc(100% + 8px)",
-  left: 0,
-  width: 300,
-  maxHeight: "70vh",
-  overflowY: "auto",
-  padding: 14,
-  borderRadius: 10,
-  border: "1px solid var(--chalk-soft)",
-  background: "rgb(var(--panel-rgb) / 0.96)",
-  color: "var(--text)",
-  boxShadow: "0 12px 32px rgb(0 0 0 / 0.55)",
-  backdropFilter: "blur(8px)",
-};
-
-const buttonBase: CSSProperties = {
-  fontFamily: "var(--font-hand)",
-  color: "var(--text)",
-  background: "transparent",
-  border: "1px solid var(--chalk-faint)",
-  borderRadius: 8,
-  padding: "6px 10px",
-  cursor: "pointer",
-  textAlign: "left",
-};
 
 export function AulasMenu({
   lessons,
@@ -63,61 +35,38 @@ export function AulasMenu({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
-    const onPointer = (e: MouseEvent) => {
+    const onPointer = (e: PointerEvent) => {
       if (navRef.current && !navRef.current.contains(e.target as Node)) {
         setOpen(false);
       }
     };
 
     document.addEventListener("keydown", onKey);
-    document.addEventListener("mousedown", onPointer);
+    document.addEventListener("pointerdown", onPointer);
     return () => {
       document.removeEventListener("keydown", onKey);
-      document.removeEventListener("mousedown", onPointer);
+      document.removeEventListener("pointerdown", onPointer);
     };
   }, [open]);
 
   return (
-    <nav
-      ref={navRef}
-      className="aulas-menu"
-      style={{ position: "fixed", top: 16, left: 16, zIndex: 50, userSelect: "none" }}
-    >
+    <nav ref={navRef} className="aulas-menu">
       <button
         type="button"
+        className="aulas-menu-trigger"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="true"
-        style={{
-          ...buttonBase,
-          display: "flex",
-          alignItems: "center",
-          gap: 8,
-          background: "rgb(var(--panel-rgb) / 0.8)",
-          border: "1px solid var(--chalk-soft)",
-          fontSize: 18,
-        }}
       >
         <span aria-hidden="true">☰</span>
         <span>Aulas</span>
         {activeLesson && (
-          <span
-            style={{
-              fontSize: 14,
-              color: "var(--text-dim)",
-              maxWidth: 200,
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              whiteSpace: "nowrap",
-            }}
-          >
-            · {activeLesson.title}
-          </span>
+          <span className="aulas-menu-title">· {activeLesson.title}</span>
         )}
       </button>
 
       {open && (
-        <div style={panelStyle} role="dialog" aria-label="Menu de aulas">
+        <div className="aulas-menu-panel" role="dialog" aria-label="Menu de aulas">
           <p
             style={{
               fontSize: 13,
@@ -136,15 +85,13 @@ export function AulasMenu({
                 <li key={lesson.slug}>
                   <button
                     type="button"
+                    className="aulas-menu-item"
                     onClick={() => {
                       onSelectLesson(lesson.slug);
                       setOpen(false);
                     }}
                     aria-current={isActive ? "page" : undefined}
                     style={{
-                      ...buttonBase,
-                      width: "100%",
-                      display: "block",
                       borderColor: isActive
                         ? "var(--chalk)"
                         : "var(--chalk-faint)",
@@ -192,12 +139,10 @@ export function AulasMenu({
                 <button
                   key={t.id}
                   type="button"
+                  className="aulas-menu-theme-btn"
                   onClick={() => onThemeChange(t.id)}
                   aria-pressed={isActive}
                   style={{
-                    ...buttonBase,
-                    flex: 1,
-                    textAlign: "center",
                     borderColor: isActive ? "var(--chalk)" : "var(--chalk-faint)",
                     background: isActive ? "var(--chalk-faint)" : "transparent",
                     fontWeight: isActive ? 700 : 400,

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Caveat, Geist_Mono, Patrick_Hand } from "next/font/google";
 import "./globals.css";
 
@@ -26,6 +26,13 @@ export const metadata: Metadata = {
   title: "Chalkmap",
   description:
     "Mapa mental desenhado a giz: o ecossistema de ferramentas de IA, revelado passo a passo.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#070b08",
 };
 
 const themeInitScript = `try{var t=localStorage.getItem('lousa-tema');if(t==='estudio'||t==='giz'||t==='readme')document.documentElement.dataset.tema=t}catch(e){}`;

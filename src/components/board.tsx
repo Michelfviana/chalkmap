@@ -74,30 +74,67 @@ function BoardCanvas({
     [lesson.nodes, lesson.edges, activeStepNumber]
   );
 
-  useEffect(() => {
-    const focusIds = currentStepObj?.focusNodeIds;
-    const timer = window.setTimeout(() => {
+  const fitCurrentView = useCallback(
+    (duration: number, fitAll = false) => {
+      const isCompact =
+        typeof window !== "undefined" &&
+        (window.innerWidth < 768 || window.innerHeight <= 540);
+      if (fitAll) {
+        fitView({
+          duration,
+          padding: isCompact ? 0.14 : 0.28,
+          maxZoom: 1.0,
+        });
+        return;
+      }
+      const focusIds = currentStepObj?.focusNodeIds;
       if (focusIds && focusIds.length > 0) {
         fitView({
           nodes: focusIds.map((id) => ({ id })),
-          duration: 600,
-          padding: 0.32,
-          maxZoom: 1.15,
+          duration,
+          padding: isCompact ? 0.18 : 0.32,
+          maxZoom: isCompact ? 1.05 : 1.15,
         });
       } else {
-        fitView({ duration: 600, padding: 0.22, maxZoom: 1.1 });
+        fitView({
+          duration,
+          padding: isCompact ? 0.14 : 0.22,
+          maxZoom: isCompact ? 1.0 : 1.1,
+        });
       }
+    },
+    [currentStepObj, fitView],
+  );
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      fitCurrentView(600, false);
     }, 60);
     return () => window.clearTimeout(timer);
-  }, [lesson.slug, stepIndex, currentStepObj, fitView]);
+  }, [lesson.slug, stepIndex, fitCurrentView]);
 
   useEffect(() => {
     if (fitAllSignal === 0) return;
     const timer = window.setTimeout(() => {
-      fitView({ duration: 650, padding: 0.28, maxZoom: 1.0 });
+      fitCurrentView(650, true);
     }, 80);
     return () => window.clearTimeout(timer);
-  }, [fitAllSignal, fitView]);
+  }, [fitAllSignal, fitCurrentView]);
+
+  useEffect(() => {
+    let timer: number | undefined;
+    const onResize = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => fitCurrentView(300, false), 150);
+    };
+    window.addEventListener("resize", onResize);
+    window.addEventListener("orientationchange", onResize);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", onResize);
+    };
+  }, [fitCurrentView]);
 
   return (
     <ReactFlow
@@ -107,8 +144,8 @@ function BoardCanvas({
       nodeTypes={nodeTypes}
       edgeTypes={edgeTypes}
       fitView
-      fitViewOptions={{ padding: 0.28, maxZoom: 1.05 }}
-      minZoom={0.25}
+      fitViewOptions={{ padding: 0.24, maxZoom: 1.05 }}
+      minZoom={0.12}
       maxZoom={2.2}
       panOnDrag={isInteractive}
       zoomOnScroll={isInteractive}

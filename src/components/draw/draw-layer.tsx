@@ -103,6 +103,23 @@ export function DrawLayer({ tool, color, items, onAddItem, onRemoveItem }: DrawL
     });
   }, [color, onAddItem]);
 
+  const eraseAtPoint = useCallback(
+    (clientX: number, clientY: number) => {
+      if (typeof document === "undefined" || !document.elementsFromPoint) return;
+      const hits = document.elementsFromPoint(clientX, clientY);
+      const removed = new Set<string>();
+      for (const el of hits) {
+        const group = el.closest?.("[data-draw-id]");
+        const id = group?.getAttribute("data-draw-id");
+        if (id && !removed.has(id)) {
+          removed.add(id);
+          onRemoveItem(id);
+        }
+      }
+    },
+    [onRemoveItem],
+  );
+
   const onPointerDown = (e: ReactPointerEvent<SVGSVGElement>) => {
     if (tool === "navigate" || e.button !== 0) return;
     const { x, y } = local(e);
@@ -121,7 +138,9 @@ export function DrawLayer({ tool, color, items, onAddItem, onRemoveItem }: DrawL
       textDoneRef.current = false;
       setPendingText({ x, y, value: "" });
     } else if (tool === "eraser") {
+      e.currentTarget.setPointerCapture(e.pointerId);
       erasingRef.current = true;
+      eraseAtPoint(e.clientX, e.clientY);
     }
   };
 
@@ -132,6 +151,8 @@ export function DrawLayer({ tool, color, items, onAddItem, onRemoveItem }: DrawL
     } else if (tool === "rect" && rectDraft) {
       const { x, y } = local(e);
       setRectDraft((r) => (r ? { ...r, x1: x, y1: y } : r));
+    } else if (tool === "eraser" && erasingRef.current) {
+      eraseAtPoint(e.clientX, e.clientY);
     }
   };
 
@@ -155,17 +176,13 @@ export function DrawLayer({ tool, color, items, onAddItem, onRemoveItem }: DrawL
   const eraserProps = (id: string) =>
     tool === "eraser"
       ? {
+          "data-draw-id": id,
           style: { pointerEvents: "visiblePainted" as const, cursor: "cell" },
-          onPointerDown: (e: ReactPointerEvent) => {
-            e.stopPropagation();
-            erasingRef.current = true;
-            onRemoveItem(id);
-          },
           onPointerEnter: (e: ReactPointerEvent) => {
             if (erasingRef.current || e.buttons & 1) onRemoveItem(id);
           },
         }
-      : { style: { pointerEvents: "none" as const } };
+      : { "data-draw-id": id, style: { pointerEvents: "none" as const } };
 
   const active = tool !== "navigate";
 
@@ -250,9 +267,10 @@ export function DrawLayer({ tool, color, items, onAddItem, onRemoveItem }: DrawL
           onPointerDown={(e) => e.stopPropagation()}
           style={{
             position: "absolute",
-            left: pendingText.x,
-            top: pendingText.y - 4,
+            left: Math.max(12, Math.min(pendingText.x, (svgRef.current?.clientWidth ?? 360) - 172)),
+            top: Math.max(60, Math.min(pendingText.y - 4, (svgRef.current?.clientHeight ?? 640) - 120)),
             minWidth: 160,
+            maxWidth: "calc(100vw - 24px)",
             background: "transparent",
             border: "none",
             borderBottom: "1px dashed var(--chalk-faint)",
